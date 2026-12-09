@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Problem Board</title>
+<meta name="claude:search" content="A simple message board where people post their problems for others to read. Write a short title and describe what is bothering you, optionally add a name, and see everyone's posts in a list, newest first. Similar to a venting wall or a community help board.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Problem Board</h1>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" hidden>
+      <button class="tab active" data-tab="mine">My problems</button>
+      <button class="tab" data-tab="others">Other people’s problems</button>
+    </nav>
+  </div>
+  <p class="sub">Got something on your mind? Write it down and post it.</p>
+
+  <section id="tab-mine">
+
+  <div class="card">
+    <strong>How to use this page</strong>
+    <p class="how">Welcome! This is a place to share what is troubling you. Type a short title that sums up your problem, describe it in the larger box, and add your name if you want (leave it empty to post as Anonymous). Then press “Post problem” and your post will show up in the list below, with the newest ones at the top. Everyone who visits this page can read what you write, so please don’t include private details like passwords, addresses, or phone numbers. If you change your mind, use the Delete button on your own post to remove it.</p>
+  </div>
+
+  <div class="card">
+    <label for="name">Your name (optional)</label>
+    <input id="name" maxlength="40" placeholder="Anonymous">
+    <label for="title">What's the problem?</label>
+    <input id="title" maxlength="100" placeholder="A short title">
+    <label for="body">Tell us more</label>
+    <textarea id="body" maxlength="1500" placeholder="Describe what's going on..."></textarea>
+    <button id="post">Post problem</button>
+    <div class="note" id="status"></div>
+  </div>
+
+  <h2>My posts</h2>
+  <div id="list"><p class="note">Loading…</p></div>
+  </section>
+
+  <section id="tab-others" hidden>
+    <h2>Other people’s problems</h2>
+    <div id="others-list"><p class="note">Loading…</p></div>
+  </section>
+
+  <p class="note">Posts are visible to everyone who opens this page.</p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
